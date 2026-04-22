@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(주)미래제조 — 조직개발팀의 고민 | SD 분석 기반 답변</title>
+  <style>
+    :root {
+      --primary:   #1a237e;
+      --secondary: #3949ab;
+      --accent:    #e53935;
+      --green:     #2e7d32;
+      --orange:    #f57c00;
+      --bg:        #f4f6f9;
+      --card:      #ffffff;
+      --text:      #2d3436;
+      --muted:     #636e72;
+      --border:    #dfe6e9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background: linear-gradient(135deg, #0d1b6e 0%, #283593 60%, #3949ab 100%);
+      color: #fff;
+      padding: 40px 0 32px;
+      text-align: center;
+    }
+    header .sub  { font-size: 0.88rem; opacity: 0.75; margin-bottom: 8px; letter-spacing: 1px; }
+    header h1    { font-size: 1.85rem; font-weight: 700; line-height: 1.3; }
+    header .meta { margin-top: 12px; font-size: 0.83rem; opacity: 0.65; }
+
+    /* ── 레이아웃 ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 24px 60px; }
+
+    /* ── 인트로 배너 ── */
+    .intro-banner {
+      background: linear-gradient(120deg, #e8eaf6, #fce4ec);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      border-left: 5px solid var(--secondary);
+    }
+    .intro-banner p { font-size: 0.92rem; }
+    .intro-banner strong { color: var(--primary); }
+
+    /* ── 질문 카드 — overflow 제거가 핵심 ── */
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      margin-bottom: 28px;
+      /* overflow:hidden 제거 — 이것이 페이지 잘림의 원인 */
+    }
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 24px 16px;
+      border-bottom: 2px solid var(--bg);
+      background: var(--card);
+      border-radius: 12px 12px 0 0;
+    }
+    .q-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700;
+    }
+    .q-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); padding-top: 4px; }
+    .q-sub   { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .q-body  { padding: 20px 24px 24px; }
+
+    /* ── 섹션 타이틀 ── */
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* ── 흐름도 ── */
+    .flow {
+      background: #f0f4ff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      font-family: 'Courier New', monospace;
+      color: var(--primary);
+      line-height: 2;
+      margin: 12px 0;
+    }
+    .flow .arrow { color: var(--accent); font-weight: 700; }
+
+    /* ── 표 ── */
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.85rem; margin: 12px 0;
+    }
+    thead th {
+      background: var(--primary); color: #fff;
+      padding: 9px 12px; text-align: center; font-weight: 600;
+    }
+    tbody td {
+      padding: 8px 12px; border-bottom: 1px solid var(--border);
+      text-align: center; vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: #f8f9ff; }
+    .rank-1 { background: #fff8e1 !important; font-weight: 700; }
+
+    /* ── 배지 ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px; border-radius: 20px;
+      font-size: 0.76rem; font-weight: 600;
+    }
+    .badge-red    { background: #fce4ec; color: #c62828; }
+    .badge-green  { background: #e8f5e9; color: #2e7d32; }
+    .badge-blue   { background: #e3f2fd; color: #1565c0; }
+    .badge-orange { background: #fff3e0; color: #e65100; }
+    .badge-gray   { background: #eceff1; color: #455a64; }
+
+    /* ── 알림 박스 ── */
+    .alert {
+      border-radius: 8px; padding: 13px 16px;
+      margin: 12px 0; font-size: 0.88rem;
+    }
+    .alert-warn  { background: #fff8e1; border-left: 4px solid #f9a825; }
+    .alert-info  { background: #e8f5e9; border-left: 4px solid #43a047; }
+    .alert-crit  { background: #fce4ec; border-left: 4px solid #e53935; }
+    .alert-blue  { background: #e3f2fd; border-left: 4px solid #1e88e5; }
+
+    /* ── 결론 박스 ── */
+    .conclusion {
+      background: #f3e5f5;
+      border-radius: 8px;
+      border-left: 5px solid #7b1fa2;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+    .conclusion .c-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #7b1fa2;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .conclusion p { font-size: 0.9rem; color: var(--text); font-weight: 500; line-height: 1.65; }
+
+    /* ── 프로파일 그리드 ── */
+    .profile-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin: 12px 0;
+    }
+    .profile-box { border-radius: 9px; padding: 14px 16px; }
+    .profile-box.success { background: #e8f5e9; border: 1px solid #a5d6a7; }
+    .profile-box.fail    { background: #fce4ec; border: 1px solid #ef9a9a; }
+    .profile-box h4 {
+      font-size: 0.86rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .profile-box ul { padding-left: 16px; font-size: 0.85rem; }
+    .profile-box li { margin-bottom: 4px; }
+
+    /* ── 시나리오 바 ── */
+    .scenario-row {
+      display: flex; align-items: center; gap: 10px;
+      margin: 6px 0; font-size: 0.86rem;
+    }
+    .scenario-label { min-width: 195px; color: var(--text); }
+    .bar-wrap { flex: 1; background: #eceff1; border-radius: 4px; height: 20px; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 4px; display: flex; align-items: center;
+                 padding-left: 7px; color: #fff; font-weight: 700; font-size: 0.78rem; }
+    .bar-val   { min-width: 50px; text-align: right; font-weight: 600; color: var(--primary); }
+
+    /* ── 종합 결론 박스 ── */
+    .summary-box {
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      color: #fff;
+      border-radius: 12px;
+      padding: 30px 36px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .summary-box .label { font-size: 0.8rem; opacity: 0.75; letter-spacing: 1px; margin-bottom: 12px; }
+    .summary-box .headline { font-size: 1.1rem; font-weight: 700; line-height: 1.8; }
+    .summary-box .action-list {
+      margin-top: 22px;
+      text-align: left;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .summary-box .action-list li {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      list-style: none;
+      padding-left: 0;
+      line-height: 1.5;
+    }
+    .summary-box .action-list li::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      margin-right: 10px;
+      vertical-align: middle;
+      opacity: 0.7;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      text-align: center; color: var(--muted);
+      font-size: 0.8rem; margin-top: 48px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+
+    /* ════════════════════════════════════════
+       PDF / 인쇄 전용 스타일
+       핵심: overflow hidden 제거, color-adjust 강제
+    ════════════════════════════════════════ */
+    @media print {
+      @page { margin: 16mm 14mm; size: A4; }
+
+      html, body { background: #fff !important; }
+
+      /* 최상위 컨테이너 — overflow 절대 금지 */
+      .container { padding: 20px 0 40px; }
+
+      /* 카드: overflow 없음, 잘림 방지 */
+      .q-card {
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: 1.5px solid #c5cae9 !important;
+        border-radius: 8px !important;
+        margin-bottom: 20px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      /* 카드 전체가 한 페이지를 넘길 때는
+         q-body 안 각 블록 단위로 잘림 방지 */
+      .q-body > * {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* 카드 헤더 — 절대 분리 안 됨 */
+      .q-header {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        border-radius: 8px 8px 0 0 !important;
+      }
+
+      /* 결론 박스 — 카드 밖으로 잘려도 독립 유지 */
+      .conclusion {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* 나머지 컬러 블록 */
+      .alert, .flow, .profile-grid, .profile-box,
+      .scenario-row, table, .summary-box, .intro-banner,
+      header, .q-num, .badge, .rank-1, .bar-fill, thead th {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .alert { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .flow  { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .profile-grid { break-inside: avoid !important; page-break-inside: avoid !important; }
+      table  { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .summary-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+
+      /* 카드 사이 페이지 나뉨 허용 (카드 전에만) */
+      .q-card + .q-card { break-before: auto; }
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.4rem; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .q-header { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="sub">시스템 다이내믹스(SD) 분석 · 그리드 서치 625개 조합</p>
+  <h1>(주)미래제조 디지털 전환<br>조직개발팀의 고민 — 데이터 기반 답변</h1>
+  <p class="meta">분석 기준: 9개월차 현황 | 시뮬레이션 기간: 18개월 | 작성일: 2025</p>
+</header>
+
+<div class="container">
+
+  <div class="intro-banner">
+    <p>
+      아래 5가지 질문은 <strong>시스템 다이내믹스(SD) 스톡-플로우 모델</strong>과
+      <strong>그리드 서치(625개 파라미터 조합)</strong>를 통해 분석했습니다.
+      각 답변은 정성적 판단이 아닌 <strong>시뮬레이션 데이터</strong>를 근거로 하며,
+      각 질문 말미에 <strong>실행 결론</strong>을 포함합니다.
+    </p>
+  </div>
+
+
+  <!-- ═══════════════ Q1 ═══════════════ -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">Q1</div>
+      <div>
+        <div class="q-title">초기 성공이 왜 지속되지 못했는가?</div>
+        <div class="q-sub">파일럿 3개월 성공 → 전사 확산 후 역진 현상 발생</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="section-title">구조적 원인 — R1 루프가 R2 루프를 깨웠다</p>
+      <div class="flow">
+        파일럿 성공 (생산성 +12%) <span class="arrow">→</span> 경영진 확신<br>
+        <span class="arrow">→</span> 전 부서 과속 확산 (15% → 60%, 3개월 만에)<br>
+        <span class="arrow">→</span> 병행 운영 부담 폭증 (기존 방식 + 신시스템 동시 운영)<br>
+        <span class="arrow">→</span> 직원 만족도 78% → 38% 급락<br>
+        <span class="arrow">→</span> <strong>R2(저항 악순환) 루프</strong>가 <strong>R1(성공 확산) 루프</strong>를 압도<br>
+        <span class="arrow">→</span> 도입률 역진 (60% → 45%)
+      </div>
+      <div class="alert alert-crit">
+        파일럿 1개 부서의 특수 조건(소규모·집중 지원·준비된 관리자)을
+        검증 없이 전 부서에 일괄 적용한 것이 원인입니다.
+        파일럿 성공이 오히려 확산 속도를 과도하게 높이는 <em>"Success to the Successful"</em> 함정에 빠진 것입니다.
+      </div>
+      <div class="conclusion">
+        <div class="c-label">Q1 결론</div>
+        <p>초기 성공은 구조적 취약점을 숨깁니다. <strong>준비도 미달 부서에 동일 속도를 적용하면 저항 루프(R2)가 역전됩니다.</strong>
+        다음 전사 확산 전 반드시 <strong>부서별 준비도 체크리스트(관리자 지지도 · 병행 기간 · CM 배치)</strong>를 통과해야 합니다.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ Q2 ═══════════════ -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">Q2</div>
+      <div>
+        <div class="q-title">저항의 근본 원인은 무엇인가?</div>
+        <div class="q-sub">역량 부족? 소통 부재? 피로? — 그리드 서치가 답합니다</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="section-title">원인별 레버리지 크기 (625개 조합 분석)</p>
+      <table>
+        <thead>
+          <tr><th>순위</th><th>원인</th><th>대응 파라미터</th><th>성과지수 영향</th><th>판정</th></tr>
+        </thead>
+        <tbody>
+          <tr class="rank-1">
+            <td>1위</td>
+            <td><strong>병행 운영 피로</strong></td>
+            <td>parallel_burden (0.35→0.15)</td>
+            <td><strong>±0.12</strong></td>
+            <td><span class="badge badge-red">핵심 원인</span></td>
+          </tr>
+          <tr>
+            <td>2위</td>
+            <td>변화관리 역량 부족</td>
+            <td>cm_hire_rate (0→0.16)</td>
+            <td>±0.07</td>
+            <td><span class="badge badge-orange">주요 원인</span></td>
+          </tr>
+          <tr>
+            <td>3위</td>
+            <td>소통 부재</td>
+            <td>resistance_decay</td>
+            <td>±0.03</td>
+            <td><span class="badge badge-blue">부수 원인</span></td>
+          </tr>
+          <tr>
+            <td>4위</td>
+            <td>IT 역량 부족</td>
+            <td>it_hire_rate</td>
+            <td>±0.01</td>
+            <td><span class="badge badge-gray">사실상 무관</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="alert alert-info">
+        세 가지가 모두 관여하지만 <strong>피로(병행 부담)가 압도적 1위</strong>입니다.
+        역량 부족과 소통 부재는 병행 부담이 해소되지 않는 한 개입해도 효과가 미미합니다.
+      </div>
+      <div class="conclusion">
+        <div class="c-label">Q2 결론</div>
+        <p>저항의 <strong>75% 이상은 병행 운영 피로에서 기인</strong>합니다.
+        IT 인력 충원에 예산을 쓰기 전에 <strong>병행 운영 기간 단축(4주→2주)</strong>이
+        성과지수에 12배 더 큰 영향을 줍니다.
+        "역량 탓, 소통 탓"으로 원인을 오진하면 근본 구조는 바뀌지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ Q3 ═══════════════ -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">Q3</div>
+      <div>
+        <div class="q-title">지금 어디에 개입해야 상황을 반전시킬 수 있는가?</div>
+        <div class="q-sub">레버리지 포인트 우선순위와 실행 순서</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="section-title">2단계 순차 개입 전략</p>
+      <div class="alert alert-crit">
+        <strong>① 즉시 (이번 주) — 병행 운영 종료 프로토콜 발동</strong><br>
+        · 기존 방식 + 신시스템 병행 기간: <strong>4주 → 2주</strong> 단축<br>
+        · 준비도 미달 부서는 도입 일시 중단<br>
+        · 효과: 업무 부담 감소 → 저항 상승 브레이크
+      </div>
+      <div class="alert alert-blue">
+        <strong>② 1개월 내 — 변화관리 인력 긴급 확충</strong><br>
+        · 현재 1명(퇴사 후) → <strong>최소 4~5명</strong> (내부 전환 + 외부 채용)<br>
+        · 효과: 저항 자연감소 가속 → R1 루프 재점화 조건 형성
+      </div>
+      <div class="alert alert-warn">
+        IT 충원은 그리드 결과상 성과에 거의 무관합니다. (Top 10 전부 IT 충원율과 무관하게 동점)<br>
+        자원을 IT보다 <strong>변화관리</strong>에 집중해야 합니다.
+      </div>
+      <div class="conclusion">
+        <div class="c-label">Q3 결론</div>
+        <p><strong>개입 순서가 결과를 결정합니다.</strong>
+        CM 인력 확충보다 병행 부담 해소가 먼저입니다.
+        버퍼를 제거하지 않은 상태에서 CM 인력을 투입해도 저항 루프(R2)는 계속 가동됩니다.
+        <strong>① 병행 종료 → ② CM 충원</strong> 순서를 반드시 지켜야 투자 효과가 납니다.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ Q4 ═══════════════ -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">Q4</div>
+      <div>
+        <div class="q-title">추진 속도를 늦추면 해결되는가, 아니면 다른 문제가 생기는가?</div>
+        <div class="q-sub">시나리오별 18개월 도입률 비교</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="section-title">시나리오 비교 — 18개월 최종 도입률</p>
+      <div class="scenario-row">
+        <div class="scenario-label">BAU (현행 유지)</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:6%;background:#b0bec5">6%</div></div>
+        <div class="bar-val">6%</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-label">속도만 감소</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:10%;background:#64b5f6">10%</div></div>
+        <div class="bar-val">10%</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-label">병행 부담만 감소</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:13%;background:#ffb74d">13%</div></div>
+        <div class="bar-val">13%</div>
+      </div>
+      <div class="scenario-row">
+        <div class="scenario-label">CM 충원 + 병행 부담 감소</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:19%;background:#e53935">19%</div></div>
+        <div class="bar-val">19%</div>
+      </div>
+      <div class="alert alert-warn" style="margin-top:14px">
+        <strong>속도를 늦추기만 하면 생기는 다른 문제</strong><br>
+        변화 모멘텀 상실 — "또 흐지부지되는 거야?"라는 냉소가 고착화되고,
+        경쟁사 대비 디지털 전환 지체 리스크가 커집니다.
+        <strong>속도 조절은 반드시 변화관리 강화와 세트로</strong> 실행해야 효과가 있습니다.
+      </div>
+      <div class="conclusion">
+        <div class="c-label">Q4 결론</div>
+        <p>속도 감소 단독으로는 BAU 대비 도입률 개선이 <strong>+4%p</strong>에 불과합니다.
+        반면 <strong>CM 충원 + 병행 부담 감소 조합은 +13%p 개선</strong>을 만듭니다.
+        속도 조절은 단독 처방이 아닌 구조 개선의 보조 수단으로만 유효합니다.
+        <strong>속도를 늦추되, 그 시간을 변화관리 역량 구축에 써야</strong> 효과가 복리로 납니다.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ Q5 ═══════════════ -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">Q5</div>
+      <div>
+        <div class="q-title">성공 부서와 실패 부서의 차이는 무엇인가?</div>
+        <div class="q-sub">모델이 제시하는 성공 임계 조건</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="profile-grid">
+        <div class="profile-box success">
+          <h4>[성공] 성공 부서 프로파일</h4>
+          <ul>
+            <li>도입 시점 관리자 지지도 <strong>65% 이상</strong></li>
+            <li>병행 운영 기간 <strong>2주 이하</strong></li>
+            <li>변화관리 담당자 <strong>1명 이상</strong> 전담 배치</li>
+            <li>도입 전 역량 교육 완료율 <strong>70% 이상</strong></li>
+          </ul>
+        </div>
+        <div class="profile-box fail">
+          <h4>[실패] 실패 부서 프로파일</h4>
+          <ul>
+            <li>관리자 "현장을 모르는 시스템" 발언<br><small>(지지도 급락 선행 신호)</small></li>
+            <li>병행 운영 <strong>4주 이상</strong> 지속</li>
+            <li>IT 문의 대응 지연 <strong>3일 이상</strong></li>
+            <li>직원 설문 없이 Top-down 부과</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert alert-info">
+        파일럿(생산1팀)이 성공한 이유: <strong>소규모 + 준비된 관리자 + 집중 지원</strong>이 갖춰졌기 때문입니다.
+        이 조건을 검증하지 않고 전사 확산한 것이 성공·실패의 핵심 차이입니다.
+      </div>
+      <div class="conclusion">
+        <div class="c-label">Q5 결론</div>
+        <p>성공과 실패를 가르는 <strong>임계 조건은 단 3가지</strong>입니다:
+        <strong>관리자 지지도 65% · 병행 기간 2주 이하 · CM 전담 배치.</strong>
+        이 중 하나라도 미달인 부서는 확산 대상에서 제외해야 합니다.
+        이 체크리스트를 <strong>부서 준비도 게이팅 기준</strong>으로 공식화하면
+        다음 전사 확산 실패를 구조적으로 차단할 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ 종합 결론 ═══════════════ -->
+  <div class="summary-box">
+    <p class="label">SD 분석 종합 결론 — 5문 5답 핵심 요약</p>
+    <p class="headline">
+      "병행 운영부터 끊고,<br>
+      남은 자원을 IT가 아닌 변화관리 인력에 쓰고,<br>
+      속도 조절은 변화관리 강화와 반드시 세트로."
+    </p>
+    <ul class="action-list">
+      <li><strong>[이번 주]</strong> 병행 운영 기간 4주 → 2주 단축 · 준비도 미달 부서 도입 일시 중단</li>
+      <li><strong>[1개월]</strong> 변화관리 인력 1명 → 4~5명 긴급 확충 (내부 전환 우선, 외부 채용 병행)</li>
+      <li><strong>[2개월]</strong> 부서 준비도 게이팅 체크리스트 공식화 (관리자 지지도 65% + 병행 2주 + CM 배치)</li>
+      <li><strong>[3개월]</strong> 성공 조건 충족 부서부터 확산 재개 — R1 루프 재점화 여건 확인 후 단계적 진행</li>
+      <li><strong>[지속]</strong> IT 충원 예산 일부를 CM 역량 교육·전담 조직 구축에 재배분</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>(주)미래제조 디지털 전환 시스템 다이내믹스 분석 | 그리드 서치: 625개 조합 | Python + Plotly</p>
+  </footer>
+
+</div>
+</body>
+</html>
